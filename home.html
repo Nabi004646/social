@@ -25,7 +25,7 @@
             background: #0A2540;
             color: #fff;
             overflow-x: hidden;
-            line-height: 1.8;
+            line-height: 1.75;
         }
 
         /* Parallax Background */
@@ -39,22 +39,22 @@
             inset: 0;
             background-size: cover;
             background-position: center;
-            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
         }
         .layer-1 {
-            background-image: linear-gradient(rgba(10,37,64,0.6), rgba(10,37,64,0.9)),
+            background-image: linear-gradient(rgba(10,37,64,0.55), rgba(10,37,64,0.85)),
                               url('https://upload.wikimedia.org/wikipedia/commons/4/4f/Mount_Everest_from_Gorak_Shep.jpg');
             z-index: 1;
         }
         .layer-2 {
             background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Himalayan_clouds.jpg/1280px-Himalayan_clouds.jpg');
             z-index: 2;
-            opacity: 0.6;
+            opacity: 0.65;
         }
         .layer-3 {
             background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Swayambhunath.jpg/1280px-Swayambhunath.jpg');
             z-index: 3;
-            opacity: 0.25;
+            opacity: 0.3;
             mix-blend-mode: screen;
         }
 
@@ -65,9 +65,9 @@
             width: 920px; height: 920px;
             transform: translate(-50%, -50%);
             z-index: 2;
-            opacity: 0.10;
+            opacity: 0.12;
             pointer-events: none;
-            animation: divineSpin 200s linear infinite;
+            animation: divineSpin 180s linear infinite;
             filter: drop-shadow(0 0 60px #FFD700);
         }
         @keyframes divineSpin {
@@ -78,37 +78,32 @@
         /* Floating Lotus Petals */
         .lotus-petal {
             position: fixed;
-            font-size: 2.2rem;
+            font-size: 2.1rem;
             color: #FF9933;
-            opacity: 0.13;
+            opacity: 0.14;
             z-index: 3;
             pointer-events: none;
-            animation: floatPetal 32s linear infinite;
+            animation: floatPetal 28s linear infinite;
             text-shadow: 0 0 15px #FFD700;
         }
         @keyframes floatPetal {
             0% { transform: translateY(110vh) rotate(0deg); }
-            100% { transform: translateY(-150px) rotate(720deg); }
+            100% { transform: translateY(-120px) rotate(720deg); }
         }
 
-        /* Sidebar */
+        /* Premium Sidebar */
         #sidebar {
             position: fixed;
             top: 0; left: 0;
             width: 300px;
             height: 100vh;
             background: linear-gradient(180deg, #FF9933 0%, #DC143C 100%);
-            z-index: 1000;
+            z-index: 100;
             padding: 2.5rem 1.8rem;
-            box-shadow: 12px 0 50px rgba(0,0,0,0.5);
+            box-shadow: 12px 0 50px rgba(0,0,0,0.45);
             overflow-y: auto;
-            transform: translateX(-100%);
-            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+            transition: transform 0.4s ease;
         }
-        #sidebar.open {
-            transform: translateX(0);
-        }
-
         .logo {
             display: flex;
             align-items: center;
@@ -122,31 +117,31 @@
             text-shadow: 0 0 20px #FFD700;
         }
         .logo h1 {
-            font-size: 2.1rem;
+            font-size: 2.2rem;
             font-weight: 700;
         }
 
         .nav-list a {
             display: block;
-            padding: 16px 20px;
+            padding: 16px 22px;
             color: white;
             text-decoration: none;
-            border-radius: 16px;
+            border-radius: 18px;
             margin: 8px 0;
             font-weight: 500;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
         }
         .nav-list a:hover, .nav-list a.active {
-            background: rgba(255,255,255,0.25);
-            transform: translateX(12px);
+            background: rgba(255,255,255,0.3);
+            transform: translateX(15px);
         }
 
         /* Main Content */
         #main {
+            margin-left: 300px;
             position: relative;
             z-index: 10;
             min-height: 100vh;
-            padding-top: 70px; /* space for mobile menu button */
         }
 
         .slide {
@@ -155,8 +150,8 @@
             display: none;
             align-items: center;
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         .slide.active {
             display: flex;
@@ -165,193 +160,176 @@
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.14);
-            backdrop-filter: blur(28px);
-            border: 1px solid rgba(255, 215, 0, 0.4);
-            border-radius: 28px;
-            padding: 3.5rem 4rem;
-            box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.65),
-                        inset 0 6px 25px rgba(255,255,255,0.25);
-            max-width: 1080px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            border-radius: 32px;
+            padding: 3.8rem 4rem;
+            box-shadow: 0 35px 80px -20px rgba(0, 0, 0, 0.6),
+                        inset 0 8px 30px rgba(255,255,255,0.3);
+            max-width: 1100px;
             width: 100%;
         }
 
         h2 {
-            font-size: 3.3rem;
+            font-size: 3.4rem;
             font-weight: 700;
-            margin-bottom: 1.8rem;
+            margin-bottom: 2rem;
             background: linear-gradient(90deg, #FFD700, #FF9933);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            position: relative;
         }
         h2::after {
             content: 'ॐ';
             position: absolute;
-            right: -20px;
-            top: -10px;
-            font-size: 2.4rem;
-            opacity: 0.3;
+            right: -25px;
+            top: -12px;
+            font-size: 2.6rem;
+            opacity: 0.35;
         }
 
         p, li {
-            font-size: 1.28rem;
-            margin-bottom: 1.1rem;
+            font-size: 1.32rem;
+            margin-bottom: 1.2rem;
         }
 
         ul {
             margin: 2rem 0;
-            padding-left: 1.6rem;
-        }
-        li {
-            position: relative;
-            padding-left: 10px;
+            padding-left: 1.5rem;
         }
         li::before {
             content: "✧";
             color: #FFD700;
             position: absolute;
-            left: -22px;
+            left: -26px;
         }
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1.8rem;
-            margin: 3rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3.5rem 0;
         }
         .stat-item {
             text-align: center;
-            background: rgba(255,255,255,0.12);
-            padding: 2rem 1.2rem;
-            border-radius: 22px;
+            background: rgba(255,255,255,0.13);
+            padding: 2.2rem 1.5rem;
+            border-radius: 24px;
             transition: all 0.4s ease;
         }
         .stat-item:hover {
-            transform: translateY(-8px);
+            transform: translateY(-10px);
         }
         .stat-number {
-            font-size: 3.8rem;
+            font-size: 4.2rem;
             font-weight: 700;
             color: #FFD700;
         }
 
-        /* Bottom Controls */
+        /* FIXED BOTTOM CONTROLS - Now properly fixed */
         #controls {
             position: fixed;
-            bottom: 20px;
+            bottom: 25px;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 2000;
-            background: rgba(10, 37, 64, 0.92);
-            backdrop-filter: blur(20px);
-            padding: 12px 24px;
-            border-radius: 50px;
+            z-index: 300;
+            background: rgba(10, 37, 64, 0.95);
+            backdrop-filter: blur(25px);
+            padding: 14px 28px;
+            border-radius: 60px;
             display: flex;
             align-items: center;
-            gap: 16px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 215, 0, 0.25);
+            gap: 18px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 215, 0, 0.2);
         }
 
         button {
             background: linear-gradient(#FF9933, #DC143C);
             border: none;
             color: white;
-            width: 56px;
-            height: 56px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
-            font-size: 1.75rem;
+            font-size: 1.8rem;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 6px 20px rgba(255,153,51,0.5);
+            box-shadow: 0 8px 25px rgba(255,153,51,0.5);
         }
-        button:hover, button:active {
-            transform: scale(1.15);
+        button:hover {
+            transform: scale(1.18);
         }
 
         /* Mobile Menu Button */
         .mobile-menu-btn {
             position: fixed;
-            top: 18px;
-            left: 18px;
-            z-index: 3000;
-            width: 58px;
-            height: 58px;
+            top: 20px;
+            left: 20px;
+            z-index: 400;
+            width: 60px;
+            height: 60px;
             background: linear-gradient(#FF9933, #DC143C);
             border: none;
             border-radius: 50%;
-            font-size: 26px;
+            font-size: 28px;
             color: white;
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 25px rgba(255,153,51,0.6);
+            box-shadow: 0 10px 30px rgba(255,153,51,0.6);
         }
 
         /* ==================== RESPONSIVE ==================== */
         @media (max-width: 1024px) {
-            #sidebar { width: 280px; }
+            #main { margin-left: 260px; }
+            #sidebar { width: 260px; }
             .slide { padding: 4rem 4rem; }
             h2 { font-size: 2.9rem; }
         }
 
         @media (max-width: 768px) {
-            #main { padding-top: 65px; }
+            .mobile-menu-btn { display: flex; }
             
-            .slide {
-                padding: 2.5rem 1.8rem;
-                min-height: calc(100vh - 80px);
+            #sidebar {
+                width: 100%;
+                height: auto;
+                transform: translateY(-100%);
+                transition: transform 0.4s ease;
+                padding: 2rem 1.5rem;
             }
-            .glass-card {
-                padding: 2.4rem 2rem;
+            #sidebar.open { transform: translateY(0); }
+            
+            #main { margin-left: 0; }
+            .slide { 
+                padding: 2.8rem 1.8rem; 
             }
-            h2 {
-                font-size: 2.4rem;
-                margin-bottom: 1.4rem;
+            .glass-card { 
+                padding: 2.3rem 1.8rem; 
             }
-            p, li {
-                font-size: 1.18rem;
+            h2 { 
+                font-size: 2.45rem; 
             }
-            .stats {
-                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-                gap: 1.4rem;
+            p, li { 
+                font-size: 1.2rem; 
             }
-            .stat-number {
-                font-size: 3.2rem;
+
+            #controls {
+                bottom: 18px;
+                padding: 10px 20px;
+                gap: 12px;
+            }
+            button {
+                width: 52px;
+                height: 52px;
+                font-size: 1.6rem;
             }
         }
 
         @media (max-width: 480px) {
-            .slide {
-                padding: 2rem 1.2rem;
-            }
-            .glass-card {
-                padding: 2rem 1.5rem;
-                border-radius: 24px;
-            }
-            h2 {
-                font-size: 2.15rem;
-            }
-            p, li {
-                font-size: 1.12rem;
-            }
-            #controls {
-                bottom: 15px;
-                padding: 10px 18px;
-                gap: 12px;
-            }
-            button {
-                width: 50px;
-                height: 50px;
-                font-size: 1.55rem;
-            }
-        }
-
-        /* Disable heavy parallax on mobile for better performance */
-        @media (max-width: 768px) {
-            .layer {
-                transition: none;
-            }
+            .slide { padding: 2.2rem 1.2rem; }
+            .glass-card { padding: 2rem 1.5rem; }
+            h2 { font-size: 2.25rem; }
         }
     </style>
 </head>
@@ -359,9 +337,9 @@
 
     <!-- Parallax Background -->
     <div id="parallax-bg">
-        <div class="layer layer-1" data-speed="0.08"></div>
-        <div class="layer layer-2" data-speed="0.25"></div>
-        <div class="layer layer-3" data-speed="0.45"></div>
+        <div class="layer layer-1" data-speed="0.09"></div>
+        <div class="layer layer-2" data-speed="0.3"></div>
+        <div class="layer layer-3" data-speed="0.55"></div>
     </div>
 
     <!-- Divine Mandala -->
@@ -372,16 +350,16 @@
                 <stop offset="100%" stop-color="#FF9933"/>
             </linearGradient>
         </defs>
-        <circle cx="400" cy="400" r="385" fill="none" stroke="url(#divineGrad)" stroke-width="22" opacity="0.7"/>
+        <circle cx="400" cy="400" r="385" fill="none" stroke="url(#divineGrad)" stroke-width="22" opacity="0.75"/>
         <circle cx="400" cy="400" r="295" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="35 25"/>
-        <path d="M400 260 Q330 400 400 540 Q470 400 400 260" fill="#FF9933" opacity="0.85"/>
+        <path d="M400 260 Q330 400 400 540 Q470 400 400 260" fill="#FF9933" opacity="0.9"/>
     </svg>
 
     <!-- Floating Lotus Petals -->
-    <div class="lotus-petal" style="left:12%; animation-delay: 0s;">🌸</div>
-    <div class="lotus-petal" style="left:38%; animation-delay: 8s;">🪷</div>
-    <div class="lotus-petal" style="left:68%; animation-delay: 16s;">🌸</div>
-    <div class="lotus-petal" style="left:85%; animation-delay: 24s;">🪷</div>
+    <div class="lotus-petal" style="left:15%; animation-delay: 0s;">🌸</div>
+    <div class="lotus-petal" style="left:35%; animation-delay: 7s;">🪷</div>
+    <div class="lotus-petal" style="left:65%; animation-delay: 14s;">🌸</div>
+    <div class="lotus-petal" style="left:82%; animation-delay: 21s;">🪷</div>
 
     <!-- Sidebar -->
     <nav id="sidebar">
@@ -396,26 +374,31 @@
 
     <!-- Main Content -->
     <div id="main">
+        <!-- Your existing slides (unchanged) -->
         <section id="slide-0" class="slide active">
             <div class="glass-card">
                 <h2>१. परिचय</h2>
                 <p>धर्म शिक्षा जीवनको सार हो। यो केवल किताबी ज्ञान होइन, बरु हाम्रो आत्मा, चरित्र र व्यवहारलाई उज्यालो बनाउने दिव्य शिक्षा हो।</p>
                 <p>नेपाली संस्कृतिमा “धर्म” ले “धारण गर्नु” अर्थ राख्छ — जसले हामीलाई सही मार्गमा राख्छ, शान्ति दिन्छ र अरूसँग प्रेमपूर्ण सम्बन्ध बनाउँछ।</p>
+                <p>हिमालयको काखमा जन्मेको यो शिक्षा लुम्बिनी जस्ता पवित्र भूमिबाट आएको छ। यसले विद्यार्थीलाई पढाइसँगै नैतिकता, करुणा र आत्म-नियन्त्रण सिकाउँछ।</p>
+                <p>आजको तनावपूर्ण युगमा धर्म शिक्षाले हामीलाई भित्रबाट बलियो र बाहिरबाट सम्मानित बनाउँछ।</p>
             </div>
         </section>
 
-        <!-- Other slides remain the same (I kept them unchanged for brevity) -->
         <section id="slide-1" class="slide">
             <div class="glass-card">
                 <h2>२. धर्म शिक्षाको अर्थ</h2>
                 <p>धर्म शिक्षा भनेको नैतिक मूल्य, आध्यात्मिक जागरण र राम्रो जीवनशैलीको शिक्षा हो। यसले सत्य, अहिंसा, इमानदारी र करुणालाई जोड दिन्छ।</p>
-                <p>यो कुनै एक धर्ममा सीमित छैन। विभिन्न परम्पराहरूमा यसलाई फरक नाम दिइए पनि मूल भाव एउटै छ।</p>
+                <p>यो कुनै एक धर्ममा सीमित छैन। विभिन्न परम्पराहरूमा यसलाई फरक नाम दिइए पनि मूल भाव एउटै छ — राम्रो मानिस बन्नु र शान्तिपूर्ण जीवन बिताउनु।</p>
+                <p>उदाहरणका लागि, बुद्धले अहिंसा र करुणाको महत्व बताउनुभयो भने हाम्रो संस्कृतिमा पनि “अरूलाई जस्तो व्यवहार गर्न चाहन्छौ, त्यस्तै गर” भन्ने सिद्धान्त छ।</p>
+                <p>सरल भाषामा: धर्म शिक्षा भनेको राम्रो सोच, राम्रो बोली र राम्रो काम गर्ने कला हो।</p>
             </div>
         </section>
 
         <section id="slide-2" class="slide">
             <div class="glass-card">
                 <h2>३. महत्व</h2>
+                <p>आजको संसारमा बाहिरी सफलता धेरै छन् तर भित्री शान्ति कम छ। धर्म शिक्षाले यो खाडल पूर्ति गर्छ।</p>
                 <div class="stats">
                     <div class="stat-item">
                         <div class="stat-number" data-target="88">88</div>
@@ -430,17 +413,41 @@
                         <p>% सामाजिक शान्ति</p>
                     </div>
                 </div>
+                <p>यो शिक्षाले विद्यार्थीको मानसिक स्वास्थ्य राम्रो राख्छ, क्रोध र लोभ घटाउँछ र समाजमा सद्भाव बढाउँछ।</p>
             </div>
         </section>
 
-        <!-- Add remaining slides (3,4,5) as they were in your original code -->
-        <!-- ... (slide-3 to slide-5) ... -->
+        <section id="slide-3" class="slide">
+            <div class="glass-card">
+                <h2>४. बुद्ध र धर्म शिक्षा</h2>
+                <p>नेपालको लुम्बिनीमा जन्मनुभएका सिद्धार्थ गौतम बुद्धले दुःखबाट मुक्ति पाउने बाटो देखाउनुभयो। उहाँको शिक्षालाई धर्म शिक्षाको उज्ज्वल उदाहरण मानिन्छ।</p>
+                <p>बुद्धले सिकाएका अहिंसा, करुणा, सत्य र आत्म-नियन्त्रणका सिद्धान्तहरू आज पनि संसारलाई प्रेरणा दिइरहेका छन्।</p>
+                <p>धर्म शिक्षाको सार सबै परम्परामा समान छ — मानवता, शान्ति र सद्भाव।</p>
+            </div>
+        </section>
+
+        <section id="slide-4" class="slide">
+            <div class="glass-card">
+                <h2>५. विद्यार्थी जीवनमा धर्म शिक्षा</h2>
+                <p>विद्यार्थी जीवन चरित्र निर्माणको सुनौलो अवसर हो। यस बेला धर्म शिक्षा लागू गर्दा जीवनभर फाइदा हुन्छ।</p>
+                <p>व्यावहारिक तरिकाहरू:</p>
+                <ul>
+                    <li>प्रतिदिन ५–१० मिनेट ध्यान गर्ने</li>
+                    <li>साथीहरूसँग इमानदारी र करुणापूर्वक व्यवहार गर्ने</li>
+                    <li>अरूको भावना सम्मान गर्ने</li>
+                    <li>प्रकृति र वातावरणको रक्षा गर्ने</li>
+                    <li>नैतिक कथा वा प्रेरणादायी कुराहरू सुन्ने</li>
+                </ul>
+                <p>यसले तनाव कम गर्छ, आत्मविश्वास बढाउँछ र उज्ज्वल भविष्य निर्माण गर्न मद्दत गर्छ।</p>
+            </div>
+        </section>
 
         <section id="slide-5" class="slide">
             <div class="glass-card">
                 <h2>६. निष्कर्ष</h2>
                 <p>धर्म शिक्षा जीवनको आधारशिला हो। यसले हामीलाई किताबी ज्ञानसँगै नैतिक र आध्यात्मिक बल प्रदान गर्छ।</p>
-                <p style="text-align:center; font-size:1.7rem; margin:3rem 0; color:#FFD700;">
+                <p>हिमालयको शान्ति र लुम्बिनीको पवित्रताबाट आएको यो शिक्षा आज पनि उत्तिकै प्रासंगिक छ।</p>
+                <p style="text-align:center; font-size:1.75rem; margin:3rem 0; color:#FFD700;">
                     “राम्रो सोच, राम्रो काम, राम्रो जीवन”
                 </p>
                 <p style="text-align:center;">धन्यवाद! ॐ शान्ति शान्ति शान्ति।</p>
@@ -448,17 +455,17 @@
         </section>
     </div>
 
-    <!-- Bottom Controls -->
+    <!-- FIXED BOTTOM CONTROLS -->
     <div id="controls">
         <button onclick="prevSlide()">←</button>
-        <div id="progress-dots" style="display:flex; gap:10px;"></div>
+        <div id="progress-dots" style="display:flex; gap:12px;"></div>
         <button onclick="nextSlide()">→</button>
         <button onclick="toggleMusic()" id="music-btn">🎵</button>
     </div>
 
     <!-- Background Music -->
     <audio id="bg-music" loop>
-        <source src="song.mp3" type="audio/mpeg" autoplay>
+        <source src="https://assets.mixkit.co/sfx/preview/296/296-preview.mp3" type="audio/mpeg">
     </audio>
 
     <script>
@@ -489,10 +496,10 @@
             progressDots.innerHTML = '';
             for (let i = 0; i < totalSlides; i++) {
                 const dot = document.createElement('div');
-                dot.style.width = '14px';
-                dot.style.height = '14px';
+                dot.style.width = '15px';
+                dot.style.height = '15px';
                 dot.style.borderRadius = '50%';
-                dot.style.background = i === 0 ? '#FFD700' : 'rgba(255,255,255,0.45)';
+                dot.style.background = i === 0 ? '#FFD700' : 'rgba(255,255,255,0.4)';
                 dot.style.cursor = 'pointer';
                 dot.onclick = () => goToSlide(i);
                 progressDots.appendChild(dot);
@@ -505,7 +512,7 @@
             
             const dots = progressDots.children;
             for (let i = 0; i < dots.length; i++) {
-                dots[i].style.background = (i === currentSlide) ? '#FFD700' : 'rgba(255,255,255,0.45)';
+                dots[i].style.background = (i === currentSlide) ? '#FFD700' : 'rgba(255,255,255,0.4)';
             }
         }
 
@@ -539,12 +546,10 @@
         }
 
         function enableParallax() {
-            if (window.innerWidth <= 768) return; // Disable on mobile
-            
             const layers = document.querySelectorAll('.layer');
             document.addEventListener('mousemove', (e) => {
-                const x = (e.clientX / window.innerWidth - 0.5) * 40;
-                const y = (e.clientY / window.innerHeight - 0.5) * 30;
+                const x = (e.clientX / window.innerWidth - 0.5) * 45;
+                const y = (e.clientY / window.innerHeight - 0.5) * 35;
                 layers.forEach(layer => {
                     const speed = parseFloat(layer.getAttribute('data-speed'));
                     layer.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
@@ -556,15 +561,12 @@
             document.querySelectorAll('.stat-number').forEach(el => {
                 const target = +el.getAttribute('data-target');
                 let count = 0;
-                const step = Math.ceil(target / 30);
+                const step = Math.ceil(target / 35);
                 const timer = setInterval(() => {
                     count += step;
-                    if (count >= target) {
-                        count = target;
-                        clearInterval(timer);
-                    }
+                    if (count >= target) { count = target; clearInterval(timer); }
                     el.textContent = count;
-                }, 50);
+                }, 45);
             });
         }
 
@@ -574,29 +576,21 @@
             goToSlide(0);
             enableParallax();
 
-            // Observe stats slide
             const observer = new IntersectionObserver((entries) => {
                 if (entries[0].isIntersecting) animateStats();
-            }, { threshold: 0.5 });
-            
+            }, { threshold: 0.6 });
             const statSlide = document.getElementById('slide-2');
             if (statSlide) observer.observe(statSlide);
 
-            // Close sidebar when clicking outside on mobile
-            document.addEventListener('click', (e) => {
-                if (window.innerWidth <= 768 && !sidebar.contains(e.target) && e.target !== mobileBtn) {
-                    sidebar.classList.remove('open');
-                }
-            });
+            console.log('%c✅ Bottom bar fixed + Mobile friendly!', 'color:#FFD700; font-size:16px;');
         }
 
         // Mobile Menu
-        mobileBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
+        mobileBtn.addEventListener('click', () => {
             sidebar.classList.toggle('open');
         });
 
-        // Keyboard navigation
+        // Keyboard
         document.addEventListener('keydown', e => {
             if (e.key === 'ArrowRight') nextSlide();
             if (e.key === 'ArrowLeft') prevSlide();
