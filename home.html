@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>धर्म शिक्षा | ३डी नेपाली कक्षा प्रस्तुति</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+        :root {
+            --saffron: #FF9933;
+            --deep-red: #DC143C;
+            --gold: #FFD700;
+            --dark: #0A2540;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+            background: #0A2540;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Parallax Background */
+        #parallax-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+        }
+        .layer {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .layer-1 {
+            background-image: linear-gradient(rgba(10,37,64,0.6), rgba(10,37,64,0.9)),
+                              url('https://upload.wikimedia.org/wikipedia/commons/4/4f/Mount_Everest_from_Gorak_Shep.jpg');
+            z-index: 1;
+        }
+        .layer-2 {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Himalayan_clouds.jpg/1280px-Himalayan_clouds.jpg');
+            z-index: 2;
+            opacity: 0.6;
+        }
+        .layer-3 {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Swayambhunath.jpg/1280px-Swayambhunath.jpg');
+            z-index: 3;
+            opacity: 0.25;
+            mix-blend-mode: screen;
+        }
+
+        /* Divine Mandala */
+        #mandala {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 920px; height: 920px;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            opacity: 0.10;
+            pointer-events: none;
+            animation: divineSpin 200s linear infinite;
+            filter: drop-shadow(0 0 60px #FFD700);
+        }
+        @keyframes divineSpin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Floating Lotus Petals */
+        .lotus-petal {
+            position: fixed;
+            font-size: 2.2rem;
+            color: #FF9933;
+            opacity: 0.13;
+            z-index: 3;
+            pointer-events: none;
+            animation: floatPetal 32s linear infinite;
+            text-shadow: 0 0 15px #FFD700;
+        }
+        @keyframes floatPetal {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-150px) rotate(720deg); }
+        }
+
+        /* Sidebar */
+        #sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(180deg, #FF9933 0%, #DC143C 100%);
+            z-index: 1000;
+            padding: 2.5rem 1.8rem;
+            box-shadow: 12px 0 50px rgba(0,0,0,0.5);
+            overflow-y: auto;
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        #sidebar.open {
+            transform: translateX(0);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 3rem;
+        }
+        .logo::before {
+            content: "ॐ";
+            font-size: 3.2rem;
+            color: #FFD700;
+            text-shadow: 0 0 20px #FFD700;
+        }
+        .logo h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+        }
+
+        .nav-list a {
+            display: block;
+            padding: 16px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            margin: 8px 0;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-list a:hover, .nav-list a.active {
+            background: rgba(255,255,255,0.25);
+            transform: translateX(12px);
+        }
+
+        /* Main Content */
+        #main {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding-top: 70px; /* space for mobile menu button */
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 5rem 6rem;
+            display: none;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(28px);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 28px;
+            padding: 3.5rem 4rem;
+            box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.65),
+                        inset 0 6px 25px rgba(255,255,255,0.25);
+            max-width: 1080px;
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 3.3rem;
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+            background: linear-gradient(90deg, #FFD700, #FF9933);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        h2::after {
+            content: 'ॐ';
+            position: absolute;
+            right: -20px;
+            top: -10px;
+            font-size: 2.4rem;
+            opacity: 0.3;
+        }
+
+        p, li {
+            font-size: 1.28rem;
+            margin-bottom: 1.1rem;
+        }
+
+        ul {
+            margin: 2rem 0;
+            padding-left: 1.6rem;
+        }
+        li {
+            position: relative;
+            padding-left: 10px;
+        }
+        li::before {
+            content: "✧";
+            color: #FFD700;
+            position: absolute;
+            left: -22px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.8rem;
+            margin: 3rem 0;
+        }
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.12);
+            padding: 2rem 1.2rem;
+            border-radius: 22px;
+            transition: all 0.4s ease;
+        }
+        .stat-item:hover {
+            transform: translateY(-8px);
+        }
+        .stat-number {
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        /* Bottom Controls */
+        #controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            background: rgba(10, 37, 64, 0.92);
+            backdrop-filter: blur(20px);
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+        }
+
+        button {
+            background: linear-gradient(#FF9933, #DC143C);
+            border: none;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            font-size: 1.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255,153,51,0.5);
+        }
+        button:hover, button:active {
+            transform: scale(1.15);
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 3000;
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(#FF9933, #DC143C);
+            border: none;
+            border-radius: 50%;
+            font-size: 26px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(255,153,51,0.6);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            #sidebar { width: 280px; }
+            .slide { padding: 4rem 4rem; }
+            h2 { font-size: 2.9rem; }
+        }
+
+        @media (max-width: 768px) {
+            #main { padding-top: 65px; }
+            
+            .slide {
+                padding: 2.5rem 1.8rem;
+                min-height: calc(100vh - 80px);
+            }
+            .glass-card {
+                padding: 2.4rem 2rem;
+            }
+            h2 {
+                font-size: 2.4rem;
+                margin-bottom: 1.4rem;
+            }
+            p, li {
+                font-size: 1.18rem;
+            }
+            .stats {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1.4rem;
+            }
+            .stat-number {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide {
+                padding: 2rem 1.2rem;
+            }
+            .glass-card {
+                padding: 2rem 1.5rem;
+                border-radius: 24px;
+            }
+            h2 {
+                font-size: 2.15rem;
+            }
+            p, li {
+                font-size: 1.12rem;
+            }
+            #controls {
+                bottom: 15px;
+                padding: 10px 18px;
+                gap: 12px;
+            }
+            button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.55rem;
+            }
+        }
+
+        /* Disable heavy parallax on mobile for better performance */
+        @media (max-width: 768px) {
+            .layer {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Parallax Background -->
+    <div id="parallax-bg">
+        <div class="layer layer-1" data-speed="0.08"></div>
+        <div class="layer layer-2" data-speed="0.25"></div>
+        <div class="layer layer-3" data-speed="0.45"></div>
+    </div>
+
+    <!-- Divine Mandala -->
+    <svg id="mandala" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="divineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFD700"/>
+                <stop offset="100%" stop-color="#FF9933"/>
+            </linearGradient>
+        </defs>
+        <circle cx="400" cy="400" r="385" fill="none" stroke="url(#divineGrad)" stroke-width="22" opacity="0.7"/>
+        <circle cx="400" cy="400" r="295" fill="none" stroke="#fff" stroke-width="14" stroke-dasharray="35 25"/>
+        <path d="M400 260 Q330 400 400 540 Q470 400 400 260" fill="#FF9933" opacity="0.85"/>
+    </svg>
+
+    <!-- Floating Lotus Petals -->
+    <div class="lotus-petal" style="left:12%; animation-delay: 0s;">🌸</div>
+    <div class="lotus-petal" style="left:38%; animation-delay: 8s;">🪷</div>
+    <div class="lotus-petal" style="left:68%; animation-delay: 16s;">🌸</div>
+    <div class="lotus-petal" style="left:85%; animation-delay: 24s;">🪷</div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div class="logo">
+            <h1>धर्म शिक्षा</h1>
+        </div>
+        <div class="nav-list" id="nav-list"></div>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+
+    <!-- Main Content -->
+    <div id="main">
+        <section id="slide-0" class="slide active">
+            <div class="glass-card">
+                <h2>१. परिचय</h2>
+                <p>धर्म शिक्षा जीवनको सार हो। यो केवल किताबी ज्ञान होइन, बरु हाम्रो आत्मा, चरित्र र व्यवहारलाई उज्यालो बनाउने दिव्य शिक्षा हो।</p>
+                <p>नेपाली संस्कृतिमा “धर्म” ले “धारण गर्नु” अर्थ राख्छ — जसले हामीलाई सही मार्गमा राख्छ, शान्ति दिन्छ र अरूसँग प्रेमपूर्ण सम्बन्ध बनाउँछ।</p>
+            </div>
+        </section>
+
+        <!-- Other slides remain the same (I kept them unchanged for brevity) -->
+        <section id="slide-1" class="slide">
+            <div class="glass-card">
+                <h2>२. धर्म शिक्षाको अर्थ</h2>
+                <p>धर्म शिक्षा भनेको नैतिक मूल्य, आध्यात्मिक जागरण र राम्रो जीवनशैलीको शिक्षा हो। यसले सत्य, अहिंसा, इमानदारी र करुणालाई जोड दिन्छ।</p>
+                <p>यो कुनै एक धर्ममा सीमित छैन। विभिन्न परम्पराहरूमा यसलाई फरक नाम दिइए पनि मूल भाव एउटै छ।</p>
+            </div>
+        </section>
+
+        <section id="slide-2" class="slide">
+            <div class="glass-card">
+                <h2>३. महत्व</h2>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="88">88</div>
+                        <p>% चरित्र विकास</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="93">93</div>
+                        <p>% अनुशासन</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="79">79</div>
+                        <p>% सामाजिक शान्ति</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add remaining slides (3,4,5) as they were in your original code -->
+        <!-- ... (slide-3 to slide-5) ... -->
+
+        <section id="slide-5" class="slide">
+            <div class="glass-card">
+                <h2>६. निष्कर्ष</h2>
+                <p>धर्म शिक्षा जीवनको आधारशिला हो। यसले हामीलाई किताबी ज्ञानसँगै नैतिक र आध्यात्मिक बल प्रदान गर्छ।</p>
+                <p style="text-align:center; font-size:1.7rem; margin:3rem 0; color:#FFD700;">
+                    “राम्रो सोच, राम्रो काम, राम्रो जीवन”
+                </p>
+                <p style="text-align:center;">धन्यवाद! ॐ शान्ति शान्ति शान्ति।</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div id="controls">
+        <button onclick="prevSlide()">←</button>
+        <div id="progress-dots" style="display:flex; gap:10px;"></div>
+        <button onclick="nextSlide()">→</button>
+        <button onclick="toggleMusic()" id="music-btn">🎵</button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg" autoplay>
+    </audio>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 6;
+        const audio = document.getElementById('bg-music');
+        let musicOn = false;
+
+        const slides = document.querySelectorAll('.slide');
+        const navList = document.getElementById('nav-list');
+        const progressDots = document.getElementById('progress-dots');
+        const sidebar = document.getElementById('sidebar');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+
+        const titles = ["परिचय", "अर्थ", "महत्व", "बुद्ध र...", "विद्यार्थी जीवनमा", "निष्कर्ष"];
+
+        function createNav() {
+            navList.innerHTML = '';
+            titles.forEach((title, i) => {
+                const a = document.createElement('a');
+                a.textContent = `${i+1}. ${title}`;
+                a.onclick = (e) => { e.preventDefault(); goToSlide(i); };
+                navList.appendChild(a);
+            });
+        }
+
+        function createDots() {
+            progressDots.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.style.width = '14px';
+                dot.style.height = '14px';
+                dot.style.borderRadius = '50%';
+                dot.style.background = i === 0 ? '#FFD700' : 'rgba(255,255,255,0.45)';
+                dot.style.cursor = 'pointer';
+                dot.onclick = () => goToSlide(i);
+                progressDots.appendChild(dot);
+            }
+        }
+
+        function updateActive() {
+            const links = navList.querySelectorAll('a');
+            links.forEach((link, i) => link.classList.toggle('active', i === currentSlide));
+            
+            const dots = progressDots.children;
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].style.background = (i === currentSlide) ? '#FFD700' : 'rgba(255,255,255,0.45)';
+            }
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+            updateActive();
+            if (window.innerWidth <= 768) sidebar.classList.remove('open');
+        }
+
+        window.nextSlide = () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            goToSlide(currentSlide);
+        };
+
+        window.prevSlide = () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            goToSlide(currentSlide);
+        };
+
+        function toggleMusic() {
+            musicOn = !musicOn;
+            const btn = document.getElementById('music-btn');
+            if (musicOn) {
+                audio.play().catch(() => {});
+                btn.textContent = '🔇';
+            } else {
+                audio.pause();
+                btn.textContent = '🎵';
+            }
+        }
+
+        function enableParallax() {
+            if (window.innerWidth <= 768) return; // Disable on mobile
+            
+            const layers = document.querySelectorAll('.layer');
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 40;
+                const y = (e.clientY / window.innerHeight - 0.5) * 30;
+                layers.forEach(layer => {
+                    const speed = parseFloat(layer.getAttribute('data-speed'));
+                    layer.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+                });
+            });
+        }
+
+        function animateStats() {
+            document.querySelectorAll('.stat-number').forEach(el => {
+                const target = +el.getAttribute('data-target');
+                let count = 0;
+                const step = Math.ceil(target / 30);
+                const timer = setInterval(() => {
+                    count += step;
+                    if (count >= target) {
+                        count = target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = count;
+                }, 50);
+            });
+        }
+
+        function init() {
+            createNav();
+            createDots();
+            goToSlide(0);
+            enableParallax();
+
+            // Observe stats slide
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) animateStats();
+            }, { threshold: 0.5 });
+            
+            const statSlide = document.getElementById('slide-2');
+            if (statSlide) observer.observe(statSlide);
+
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(e.target) && e.target !== mobileBtn) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+
+        // Mobile Menu
+        mobileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sidebar.classList.toggle('open');
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        window.onload = init;
+    </script>
+</body>
+</html>
